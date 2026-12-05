@@ -30,6 +30,61 @@
         <p class="hero-copy">First-year Computer Science student at ADA University.</p>
       </section>
 
+      <section class="quest-map" aria-labelledby="quest-map-title">
+        <div class="quest-map-heading">
+          <div>
+            <p class="eyebrow">Explore</p>
+            <h2 id="quest-map-title">Quest Map</h2>
+          </div>
+          <p class="quest-discovery-count" aria-live="polite">Discovered: <span data-discovered-count>0 / 5</span></p>
+        </div>
+
+        <ol class="quest-node-list" aria-label="Quest map locations">
+          <li>
+            <button class="quest-node" type="button" data-quest-title="Sports" data-quest-info="I've been active since childhood and tried chess, boxing, karate, swimming, football and basketball; judo is the one I've spent the most time on, with many prizes and medals in competitions." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
+              <span class="quest-node-icon" aria-hidden="true">◇</span>
+              <span class="quest-node-name">Sports</span>
+              <span class="quest-node-status">Locked</span>
+            </button>
+          </li>
+          <li>
+            <button class="quest-node" type="button" data-quest-title="Languages" data-quest-info="I enjoy learning languages." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
+              <span class="quest-node-icon" aria-hidden="true">◇</span>
+              <span class="quest-node-name">Languages</span>
+              <span class="quest-node-status">Locked</span>
+            </button>
+          </li>
+          <li>
+            <button class="quest-node" type="button" data-quest-title="Programming" data-quest-info="I enjoy programming and I'm a first-year Computer Science student." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
+              <span class="quest-node-icon" aria-hidden="true">◇</span>
+              <span class="quest-node-name">Programming</span>
+              <span class="quest-node-status">Locked</span>
+            </button>
+          </li>
+          <li>
+            <button class="quest-node" type="button" data-quest-title="ADA University" data-quest-info="First-year Computer Science student." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
+              <span class="quest-node-icon" aria-hidden="true">◇</span>
+              <span class="quest-node-name">ADA University</span>
+              <span class="quest-node-status">Locked</span>
+            </button>
+          </li>
+          <li>
+            <button class="quest-node" type="button" data-quest-title="Team Projects" data-quest-info="Three team projects: logic gates, Hour of Code, and a LEGO EV3 line-following robot." data-show-project-link aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
+              <span class="quest-node-icon" aria-hidden="true">◇</span>
+              <span class="quest-node-name">Team Projects</span>
+              <span class="quest-node-status">Locked</span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="quest-info" id="quest-info" aria-live="polite" hidden>
+          <h3 data-quest-info-title></h3>
+          <p data-quest-info-copy></p>
+          <a class="text-link quest-project-link" href="projects.html" data-project-link hidden>View projects <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="quest-complete" data-quest-complete aria-live="polite" hidden>All locations discovered.</p>
+      </section>
+
       <section class="about-layout" aria-label="About me">
         <div class="about-card">
           <img class="avatar-placeholder" src="images/photo.jpg" alt="Portrait of Eldar">
