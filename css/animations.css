@@ -1,0 +1,129 @@
+/* Reveal motion lives here so content styling stays separate from animation behavior. */
+.hero-heading-word {
+  display: inline-block;
+  animation: hero-word-reveal 460ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--word-delay);
+}
+
+.hero .hero-copy, .hero .hero-actions {
+  opacity: 0;
+  animation: hero-word-reveal 460ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero .hero-copy { animation-delay: 1.52s; }
+.hero .hero-actions { animation-delay: 1.98s; }
+
+.winter-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition:
+    opacity 650ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--winter-reveal-delay, 0ms);
+}
+
+.winter-reveal[data-winter-direction="left"] { transform: translate3d(-24px, 0, 0) scale(0.99); }
+.winter-reveal[data-winter-direction="right"] { transform: translate3d(24px, 0, 0) scale(0.99); }
+.winter-reveal[data-winter-direction="top"] { transform: translate3d(0, -18px, 0) scale(0.99); }
+.winter-reveal.is-revealed { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+.project-card:hover.winter-reveal.is-revealed {
+  transform:
+    perspective(900px)
+    rotateX(var(--winter-tilt-x, 0deg))
+    rotateY(var(--winter-tilt-y, 0deg))
+    translateY(-4px);
+}
+
+.winter-reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.3em, 0);
+  transition:
+    opacity 430ms ease,
+    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--winter-word-delay, 0ms);
+}
+
+.winter-reveal.is-revealed .winter-reveal-word { opacity: 1; transform: translate3d(0, 0, 0); }
+
+@keyframes hero-word-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes winter-aurora-drift {
+  from { transform: translate3d(-2%, -1%, 0) scale(0.98); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.05); }
+}
+
+@keyframes winter-star-pulse {
+  from { opacity: 0.4; }
+  to { opacity: 0.95; }
+}
+
+@keyframes winter-shooting-star {
+  0%, 74% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-24deg); }
+  76% { opacity: 0.9; }
+  83% { opacity: 0; transform: translate3d(100vw, 34vh, 0) rotate(-24deg); }
+  100% { opacity: 0; transform: translate3d(100vw, 34vh, 0) rotate(-24deg); }
+}
+
+@keyframes winter-lights-twinkle {
+  from { opacity: 0.62; }
+  to { opacity: 1; }
+}
+
+@keyframes winter-star-glow {
+  from { filter: drop-shadow(0 0 2px #ffe7a0); }
+  to { filter: drop-shadow(0 0 8px #fff0b8); }
+}
+
+@keyframes winter-ornament-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes winter-ornament-sparkle {
+  0% { transform: scale(1); filter: brightness(1); }
+  45% { transform: scale(1.7); filter: brightness(1.8) drop-shadow(0 0 7px #fff0b0); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@keyframes winter-sparkle-trail {
+  0% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.15) rotate(70deg) translateY(-12px); }
+}
+
+@keyframes winter-celebration-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes winter-confetti-fall {
+  0% { opacity: 0; transform: translateY(0) rotate(0deg); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(46px) rotate(240deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-reveal, .winter-reveal-word {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .winter-aurora, .winter-sky::before, .winter-sky::after,
+  .site-header::before, .winter-tree-star, .winter-tree-light, .winter-tree-ornament,
+  .winter-cursor-sparkle, .winter-confetti-piece, .winter-celebration {
+    animation: none !important;
+  }
+
+  .winter-snow { display: none !important; }
+  .winter-sky, .winter-aurora { transform: none !important; }
+  .winter-tree-ornament { transform: none !important; }
+  .hero-heading-word, .hero .hero-copy, .hero .hero-actions {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
