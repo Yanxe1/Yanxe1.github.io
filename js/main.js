@@ -18,6 +18,18 @@ const homeHeading = document.querySelector(".hero h1");
 
 if (homeHeading && !prefersReducedMotion) {
   let typingDelay = 0;
+  let resizeFrame;
+
+  const reserveHeadingHeight = () => {
+    homeHeading.style.minHeight = "0";
+    homeHeading.style.minHeight = `${homeHeading.getBoundingClientRect().height}px`;
+  };
+
+  reserveHeadingHeight();
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(reserveHeadingHeight);
+  }, { passive: true });
 
   // Wrap existing words without changing the heading's text or inline styling.
   const animateWords = (parent) => {
@@ -51,42 +63,6 @@ if (homeHeading && !prefersReducedMotion) {
 
   homeHeading.classList.add("typing-heading");
   animateWords(homeHeading);
-}
-
-const questMap = document.querySelector(".quest-map");
-
-if (questMap) {
-  const questNodes = [...questMap.querySelectorAll(".quest-node")];
-  const discoveredCount = questMap.querySelector("[data-discovered-count]");
-  const infoCard = questMap.querySelector("#quest-info");
-  const infoTitle = questMap.querySelector("[data-quest-info-title]");
-  const infoCopy = questMap.querySelector("[data-quest-info-copy]");
-  const projectLink = questMap.querySelector("[data-project-link]");
-  const completionMessage = questMap.querySelector("[data-quest-complete]");
-  let discovered = 0;
-
-  questNodes.forEach((node) => {
-    node.addEventListener("click", () => {
-      // Reopening a discovered location should not increase the counter.
-      if (node.getAttribute("aria-pressed") !== "true") {
-        node.setAttribute("aria-pressed", "true");
-        node.classList.add("is-discovered");
-        node.querySelector(".quest-node-icon").textContent = "✦";
-        node.querySelector(".quest-node-status").textContent = "Discovered";
-        discovered += 1;
-        discoveredCount.textContent = `${discovered} / ${questNodes.length}`;
-      }
-
-      questNodes.forEach((questNode) => {
-        questNode.setAttribute("aria-expanded", String(questNode === node));
-      });
-      infoTitle.textContent = node.dataset.questTitle;
-      infoCopy.textContent = node.dataset.questInfo;
-      projectLink.hidden = !node.hasAttribute("data-show-project-link");
-      infoCard.hidden = false;
-      completionMessage.hidden = discovered !== questNodes.length;
-    });
-  });
 }
 
 const revealTargets = document.querySelectorAll(".site-header, main section, .project-card, .site-footer");

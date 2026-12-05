@@ -8,6 +8,7 @@
     <title>About — Eldar</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
+    <script src="js/game.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -30,59 +31,49 @@
         <p class="hero-copy">First-year Computer Science student at ADA University.</p>
       </section>
 
-      <section class="quest-map" aria-labelledby="quest-map-title">
-        <div class="quest-map-heading">
+      <section class="line-runner" aria-labelledby="line-runner-title">
+        <div class="line-runner-heading">
           <div>
-            <p class="eyebrow">Explore</p>
-            <h2 id="quest-map-title">Quest Map</h2>
+            <p class="eyebrow">Mini-game</p>
+            <h2 id="line-runner-title">Line Runner</h2>
           </div>
-          <p class="quest-discovery-count" aria-live="polite">Discovered: <span data-discovered-count>0 / 5</span></p>
+          <div class="line-runner-status" aria-live="polite">
+            <p>Lives: <span data-lives>3</span></p>
+            <p>Facts found: <span data-facts-found>0 / 5</span></p>
+          </div>
         </div>
 
-        <ol class="quest-node-list" aria-label="Quest map locations">
-          <li>
-            <button class="quest-node" type="button" data-quest-title="Sports" data-quest-info="I've been active since childhood and tried chess, boxing, karate, swimming, football and basketball; judo is the one I've spent the most time on, with many prizes and medals in competitions." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
-              <span class="quest-node-icon" aria-hidden="true">◇</span>
-              <span class="quest-node-name">Sports</span>
-              <span class="quest-node-status">Locked</span>
-            </button>
-          </li>
-          <li>
-            <button class="quest-node" type="button" data-quest-title="Languages" data-quest-info="I enjoy learning languages." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
-              <span class="quest-node-icon" aria-hidden="true">◇</span>
-              <span class="quest-node-name">Languages</span>
-              <span class="quest-node-status">Locked</span>
-            </button>
-          </li>
-          <li>
-            <button class="quest-node" type="button" data-quest-title="Programming" data-quest-info="I enjoy programming and I'm a first-year Computer Science student." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
-              <span class="quest-node-icon" aria-hidden="true">◇</span>
-              <span class="quest-node-name">Programming</span>
-              <span class="quest-node-status">Locked</span>
-            </button>
-          </li>
-          <li>
-            <button class="quest-node" type="button" data-quest-title="ADA University" data-quest-info="First-year Computer Science student." aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
-              <span class="quest-node-icon" aria-hidden="true">◇</span>
-              <span class="quest-node-name">ADA University</span>
-              <span class="quest-node-status">Locked</span>
-            </button>
-          </li>
-          <li>
-            <button class="quest-node" type="button" data-quest-title="Team Projects" data-quest-info="Three team projects: logic gates, Hour of Code, and a LEGO EV3 line-following robot." data-show-project-link aria-pressed="false" aria-expanded="false" aria-controls="quest-info">
-              <span class="quest-node-icon" aria-hidden="true">◇</span>
-              <span class="quest-node-name">Team Projects</span>
-              <span class="quest-node-status">Locked</span>
-            </button>
-          </li>
-        </ol>
-
-        <div class="quest-info" id="quest-info" aria-live="polite" hidden>
-          <h3 data-quest-info-title></h3>
-          <p data-quest-info-copy></p>
-          <a class="text-link quest-project-link" href="projects.html" data-project-link hidden>View projects <span aria-hidden="true">→</span></a>
+        <div class="line-runner-board">
+          <canvas class="line-runner-canvas" data-line-runner tabindex="0" aria-label="Line Runner game. Steer the robot with arrow keys or A and D, or drag on the screen.">
+            Line Runner canvas game.
+          </canvas>
+          <div class="line-runner-screen" data-game-screen="start">
+            <div class="line-runner-screen-card">
+              <p class="eyebrow">Get ready</p>
+              <p>Stay on the line and collect all five items. Steer with the arrow keys or A / D, or drag on mobile.</p>
+              <button class="button button-primary" type="button" data-game-start>Start</button>
+            </div>
+          </div>
+          <div class="line-runner-screen" data-game-screen="game-over" hidden>
+            <div class="line-runner-screen-card">
+              <h3>Game over</h3>
+              <button class="button button-primary" type="button" data-game-restart>Restart</button>
+            </div>
+          </div>
+          <div class="line-runner-screen" data-game-screen="complete" hidden>
+            <div class="line-runner-screen-card">
+              <h3>All facts found!</h3>
+              <button class="button button-primary" type="button" data-game-play-again>Play again</button>
+            </div>
+          </div>
         </div>
-        <p class="quest-complete" data-quest-complete aria-live="polite" hidden>All locations discovered.</p>
+
+        <p class="line-runner-error" data-game-error role="alert" hidden>This browser can't start the canvas game.</p>
+        <div class="line-runner-fact" data-fact-card role="status" aria-live="polite" hidden>
+          <p class="eyebrow">Fact found</p>
+          <p data-fact-copy></p>
+        </div>
+        <p class="line-runner-controls">Arrow keys or A / D · Drag to steer</p>
       </section>
 
       <section class="about-layout" aria-label="About me">
