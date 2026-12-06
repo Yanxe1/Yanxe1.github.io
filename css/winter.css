@@ -226,39 +226,130 @@ body > .winter-celebration { position: relative; z-index: 1; }
 }
 
 .winter-home-tree {
-  width: 90px;
-  height: 120px;
+  width: 126px;
+  height: 168px;
   flex: 0 0 auto;
   margin-left: auto;
 }
 
 .winter-home-tree svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.winter-tree-foliage { fill: #294b39; stroke: #61856a; stroke-width: 1.4; }
-.winter-tree-snow { fill: none; stroke: #d8eff7; stroke-width: 2.5; stroke-linejoin: round; opacity: 0.75; }
-.winter-tree-trunk { fill: #806344; }
-.winter-tree-star { fill: #ffe8a5; filter: drop-shadow(0 0 5px #ffe7a0); transform-box: fill-box; transform-origin: center; animation: winter-star-glow 2.3s ease-in-out infinite alternate; }
-.winter-tree-light { filter: drop-shadow(0 0 4px currentColor); animation: winter-lights-twinkle 2s ease-in-out infinite alternate; }
-.winter-tree-light:nth-child(2n) { animation-delay: 600ms; }
+.winter-tree-halo { opacity: 0.72; animation: winter-tree-halo-glow 6s ease-in-out infinite alternate; }
+.winter-tree-trunk { fill: url(#winter-tree-trunk-wood); }
+.winter-tree-snow-mound { fill: url(#winter-tree-snow-mound); }
+.winter-tree-snow-highlight { fill: #fff; opacity: 0.72; }
+
+/* A shared vertical gradient and a dark lower edge give each branch tier depth. */
+.winter-tree-tier {
+  fill: url(#winter-tree-needles);
+  stroke: #8db78a;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1.5px 1px #07170f9c);
+}
+.winter-tree-tier-shadow {
+  fill: none;
+  stroke: #10291b;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.winter-tree-snow-caps {
+  fill: none;
+  stroke: #e8f4ef;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.88;
+}
+.winter-tree-star-rays { opacity: 0.58; animation: winter-tree-star-rays 4.5s ease-in-out infinite alternate; }
+.winter-tree-star-ray-lines {
+  fill: none;
+  stroke: #ffe8a2;
+  stroke-width: 1;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px #f4cb70);
+}
+.winter-tree-star {
+  fill: url(#winter-tree-star-fill);
+  filter: drop-shadow(0 0 4px #ffe7a0);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: winter-star-glow 2.8s ease-in-out infinite alternate;
+}
+.winter-tree-garland {
+  fill: none;
+  stroke: url(#winter-tree-garland);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #f6cf7b);
+}
+.winter-tree-light {
+  filter: drop-shadow(0 0 2px currentColor);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: winter-tree-light-chase 2.8s ease-in-out infinite;
+}
+.winter-tree-light:nth-child(1) { animation-delay: 0ms; }
+.winter-tree-light:nth-child(2) { animation-delay: 180ms; }
+.winter-tree-light:nth-child(3) { animation-delay: 360ms; }
+.winter-tree-light:nth-child(4) { animation-delay: 540ms; }
+.winter-tree-light:nth-child(5) { animation-delay: 720ms; }
+.winter-tree-light:nth-child(6) { animation-delay: 900ms; }
+.winter-tree-light:nth-child(7) { animation-delay: 1080ms; }
+.winter-tree-light:nth-child(8) { animation-delay: 1260ms; }
+.winter-tree-light:nth-child(9) { animation-delay: 1440ms; }
+.winter-tree-light:nth-child(10) { animation-delay: 1620ms; }
+.winter-tree-light:nth-child(11) { animation-delay: 1800ms; }
+.winter-tree-light:nth-child(12) { animation-delay: 1980ms; }
+.winter-tree-light:nth-child(13) { animation-delay: 2160ms; }
+.winter-tree-light:nth-child(14) { animation-delay: 2340ms; }
 .light-gold { fill: var(--winter-gold); color: var(--winter-gold); }
 .light-blue { fill: var(--winter-blue); color: var(--winter-blue); }
 .light-red { fill: var(--winter-red); color: var(--winter-red); }
-.light-green { fill: #9bdda8; color: #9bdda8; }
+.light-white { fill: #fff8e4; color: #fff8e4; }
 .winter-tree-ornament {
   cursor: pointer;
-  stroke: #fff9e7;
-  stroke-width: 0.8;
   transform-box: fill-box;
   transform-origin: top center;
-  animation: winter-ornament-sway 3.8s ease-in-out infinite alternate;
+  animation: winter-ornament-sway 4.8s ease-in-out infinite alternate;
   pointer-events: auto;
 }
-.winter-tree-ornament:focus-visible { outline: 2px solid var(--winter-ice); outline-offset: 3px; }
-.winter-tree-ornament:nth-child(2) { animation-delay: 450ms; }
-.winter-tree-ornament:nth-child(3) { animation-delay: 900ms; }
-.ornament-red { fill: #cb555e; }
-.ornament-gold { fill: #e7bd65; }
-.ornament-blue { fill: #77b9d1; }
+.winter-tree-ornament:focus-visible { filter: drop-shadow(0 0 3px var(--winter-ice)); }
+.winter-tree-ornaments > g:nth-child(2) .winter-tree-ornament { animation-delay: 450ms; }
+.winter-tree-ornaments > g:nth-child(3) .winter-tree-ornament { animation-delay: 900ms; }
+.winter-tree-ornament-cap { fill: #d5bd79; stroke: #79643c; stroke-width: 0.55; }
+.winter-tree-ornament-glass { stroke-width: 0.5; }
+.winter-tree-ornament-highlight { fill: #fff; opacity: 0.78; pointer-events: none; }
+.ornament-red .winter-tree-ornament-glass { fill: url(#winter-ornament-red); stroke: #8f2734; }
+.ornament-gold .winter-tree-ornament-glass { fill: url(#winter-ornament-gold); stroke: #9d6027; }
+.ornament-blue .winter-tree-ornament-glass { fill: url(#winter-ornament-blue); stroke: #285b8c; }
 .winter-tree-ornament.is-sparkling { animation: winter-ornament-sparkle 650ms ease-out; }
+.winter-tree-ornaments > g .winter-tree-ornament.is-sparkling { animation-delay: 0ms; }
+
+@keyframes winter-tree-halo-glow {
+  from { opacity: 0.52; }
+  to { opacity: 0.82; }
+}
+@keyframes winter-star-glow {
+  from { filter: drop-shadow(0 0 2px #f5d477); transform: scale(0.97); }
+  to { filter: drop-shadow(0 0 6px #ffe9a8); transform: scale(1.04); }
+}
+@keyframes winter-tree-star-rays {
+  from { opacity: 0.38; }
+  to { opacity: 0.82; }
+}
+@keyframes winter-tree-light-chase {
+  0%, 100% { opacity: 0.58; transform: scale(0.84); }
+  38% { opacity: 1; transform: scale(1.2); }
+  58% { opacity: 0.72; transform: scale(0.92); }
+}
+@keyframes winter-ornament-sway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+@keyframes winter-ornament-sparkle {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); transform: scale(1) rotate(0); }
+  50% { filter: drop-shadow(0 0 5px #ffe9a8); transform: scale(1.45) rotate(9deg); }
+}
 
 .site-footer {
   position: relative;
@@ -372,7 +463,7 @@ body > .winter-celebration { position: relative; z-index: 1; }
 
 @media (max-width: 700px) {
   .winter-celebration { width: min(100% - 40px, 1120px); }
-  .winter-home-tree { width: 66px; height: 92px; }
+  .winter-home-tree { width: 92px; height: 129px; }
   .winter-home-tree { align-self: flex-end; }
   .winter-background { opacity: 0.82; }
   .winter-aurora { filter: blur(28px); }
@@ -394,5 +485,15 @@ body > .winter-celebration { position: relative; z-index: 1; }
 
 @media (max-width: 420px) {
   .winter-celebration { width: min(100% - 32px, 1120px); }
-  .winter-home-tree { width: 60px; height: 82px; }
+  .winter-home-tree { width: 84px; height: 115px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-tree-halo,
+  .winter-tree-star-rays,
+  .winter-tree-star,
+  .winter-tree-light,
+  .winter-tree-ornament {
+    animation: none !important;
+  }
 }
