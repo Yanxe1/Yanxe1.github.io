@@ -215,6 +215,15 @@ h1, h2 { font-family: var(--font-heading); letter-spacing: -0.055em; }
 }
 .about-card .eyebrow { margin-bottom: 6px; }
 .about-card h2, .about-copy h2 { margin-bottom: 5px; font-size: 1.55rem; font-weight: 500; }
+.about-card .about-card-name {
+  margin-bottom: 5px;
+  color: #ffffff;
+  font-family: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.04;
+}
 .muted-copy, .about-copy > p { color: var(--muted); }
 .muted-copy { margin-bottom: 4px; font-size: 0.9rem; }
 .about-copy h2 { margin-bottom: 18px; }
