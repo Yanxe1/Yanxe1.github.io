@@ -7,10 +7,12 @@
     <meta name="description" content="Eldar's background, studies, and interests.">
     <title>About — Eldar</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/circuit-game.css">
     <link rel="stylesheet" href="css/winter.css">
     <link rel="stylesheet" href="css/animations.css">
     <script src="js/main.js" defer></script>
-    <script src="js/game.js" defer></script>
+    <script src="js/circuit-levels.js" defer></script>
+    <script src="js/circuit-game.js" defer></script>
     <script src="js/decorations.js" defer></script>
     <script src="js/snow.js" defer></script>
     <script src="js/scroll-animations.js" defer></script>
@@ -42,49 +44,135 @@
         <p class="hero-copy">My background, my studies and what I do outside class.</p>
       </section>
 
-      <section class="line-runner" aria-labelledby="line-runner-title">
-        <div class="line-runner-heading">
+      <section class="circuit-game" aria-labelledby="circuit-game-title">
+        <div class="circuit-heading">
           <div>
             <p class="eyebrow">Mini-game</p>
-            <h2 id="line-runner-title">Line Runner</h2>
+            <h2 id="circuit-game-title">Circuit Breaker: Light the Tree</h2>
           </div>
-          <div class="line-runner-status" aria-live="polite">
-            <p>Lives: <span data-lives>3</span></p>
+          <div class="circuit-stats" aria-live="polite">
             <p>Facts found: <span data-facts-found>0 / 5</span></p>
+            <p>Level: <span data-current-level>Choose a level</span></p>
+            <p>Moves: <span data-moves>0</span></p>
+            <p>Time: <span data-timer>--</span></p>
           </div>
         </div>
 
-        <div class="line-runner-board">
-          <canvas class="line-runner-canvas" data-line-runner tabindex="0" aria-label="Line Runner game. Steer the robot with arrow keys or A and D, or drag on the screen.">
-            Line Runner canvas game.
+        <div class="circuit-stage">
+          <canvas class="circuit-canvas" data-circuit-canvas tabindex="0" role="img" aria-label="Circuit board and Christmas tree. Use the controls below to connect logic gates.">
+            Circuit board canvas. Use the controls below to connect gates and light the tree.
           </canvas>
-          <div class="line-runner-screen" data-game-screen="start">
-            <div class="line-runner-screen-card">
-              <p class="eyebrow">Get ready</p>
-              <p>Stay on the line and collect all five items. Steer with the arrow keys or A / D, or drag on mobile.</p>
-              <button class="button button-primary" type="button" data-game-start>Start</button>
+          <div class="circuit-screen" data-circuit-screen="start">
+            <div class="circuit-screen-card">
+              <p class="eyebrow">Winter systems offline</p>
+              <h3>Build the circuit. Light the tree.</h3>
+              <p>Place logic gates into the slots, test the switches, and match every row in the truth table. Select a gate and slot, or drag a gate with mouse or touch.</p>
+              <p class="circuit-screen-note">Keyboard: Tab to a gate, press Enter, then choose a slot. Hints are limited.</p>
+              <button class="button button-primary" type="button" data-circuit-start>Start level 1</button>
             </div>
           </div>
-          <div class="line-runner-screen" data-game-screen="game-over" hidden>
-            <div class="line-runner-screen-card">
-              <h3>Game over</h3>
-              <button class="button button-primary" type="button" data-game-restart>Restart</button>
+          <div class="circuit-screen" data-circuit-screen="solved" hidden>
+            <div class="circuit-screen-card">
+              <p class="eyebrow">Circuit complete</p>
+              <h3 data-solved-title>Tree string powered!</h3>
+              <p data-solved-copy></p>
+              <button class="button button-primary" type="button" data-next-level>Next level</button>
+              <button class="button circuit-secondary-button" type="button" data-level-menu>Level select</button>
             </div>
           </div>
-          <div class="line-runner-screen" data-game-screen="complete" hidden>
-            <div class="line-runner-screen-card">
-              <h3>All facts found!</h3>
-              <button class="button button-primary" type="button" data-game-play-again>Play again</button>
+          <div class="circuit-screen" data-circuit-screen="failed" hidden>
+            <div class="circuit-screen-card">
+              <p class="eyebrow">Time's up</p>
+              <h3>That circuit needs another try.</h3>
+              <p>Reset the board and route the signals before the timer runs out.</p>
+              <button class="button button-primary" type="button" data-retry-level>Retry level</button>
+              <button class="button circuit-secondary-button" type="button" data-level-menu>Level select</button>
+            </div>
+          </div>
+          <div class="circuit-screen" data-circuit-screen="final" hidden>
+            <div class="circuit-screen-card">
+              <p class="eyebrow">All five strings are glowing</p>
+              <h3>Tree fully powered!</h3>
+              <p>You solved every circuit and found all five facts. Happy holidays!</p>
+              <button class="button button-primary" type="button" data-play-again>Play again</button>
+              <button class="button circuit-secondary-button" type="button" data-level-menu>Level select</button>
             </div>
           </div>
         </div>
 
-        <p class="line-runner-error" data-game-error role="alert" hidden>This browser can't start the canvas game.</p>
-        <div class="line-runner-fact" data-fact-card role="status" aria-live="polite" hidden>
-          <p class="eyebrow">Fact found</p>
-          <p data-fact-copy></p>
+        <p class="circuit-message" data-circuit-message role="status" aria-live="polite">Choose a level to begin.</p>
+        <p class="circuit-solution-explanation" data-solution-explanation role="status" aria-live="polite" hidden></p>
+        <p class="circuit-error" data-circuit-error role="alert" hidden>This browser can't start the canvas game.</p>
+        <p class="circuit-storage-warning" data-storage-warning role="status" hidden>Progress can't be saved in this browser session.</p>
+
+        <div class="circuit-level-select" data-level-select>
+          <h3>Level select</h3>
+          <div class="circuit-level-list" data-level-list></div>
         </div>
-        <p class="line-runner-controls">Arrow keys or A / D · Drag to steer</p>
+
+        <div class="circuit-controls" data-game-controls hidden>
+          <div class="circuit-control-row">
+            <section class="circuit-control-group" aria-labelledby="circuit-input-title">
+              <h3 id="circuit-input-title">Inputs</h3>
+              <p class="circuit-help">Click or press Enter to toggle a switch.</p>
+              <div class="circuit-switch-list" data-input-switches></div>
+            </section>
+            <section class="circuit-control-group" aria-labelledby="circuit-slot-title">
+              <h3 id="circuit-slot-title">Gate slots</h3>
+              <p class="circuit-help">Select a gate, then a slot. Occupied slots can be clicked to clear.</p>
+              <div class="circuit-slot-list" data-slot-list></div>
+            </section>
+          </div>
+
+          <section class="circuit-control-group circuit-tray-group" aria-labelledby="circuit-tray-title">
+            <h3 id="circuit-tray-title">Gate tray</h3>
+            <p class="circuit-help">Drag a gate into a slot, or select it and choose a slot.</p>
+            <div class="circuit-gate-tray" data-gate-tray>
+              <button class="circuit-gate" type="button" data-gate="NOT" aria-pressed="false"><span class="gate-symbol">¬</span><span>NOT</span></button>
+              <button class="circuit-gate" type="button" data-gate="AND" aria-pressed="false"><span class="gate-symbol">∧</span><span>AND</span></button>
+              <button class="circuit-gate" type="button" data-gate="OR" aria-pressed="false"><span class="gate-symbol">∨</span><span>OR</span></button>
+              <button class="circuit-gate" type="button" data-gate="XOR" aria-pressed="false"><span class="gate-symbol">⊕</span><span>XOR</span></button>
+            </div>
+          </section>
+
+          <div class="circuit-action-row">
+            <button class="button circuit-action-button" type="button" data-hint>Hint (<span data-hints-left>3</span> left)</button>
+            <button class="button circuit-action-button" type="button" data-show-solution>Show solution</button>
+            <button class="button circuit-action-button" type="button" data-undo disabled>Undo</button>
+            <button class="button circuit-action-button" type="button" data-reset>Reset</button>
+            <button class="button circuit-action-button circuit-reroute" type="button" data-reroute hidden>Reroute the broken wire</button>
+          </div>
+
+          <section class="circuit-truth-checker" aria-labelledby="truth-table-title">
+            <div class="circuit-truth-heading">
+              <div>
+                <h3 id="truth-table-title">Truth-table checker</h3>
+                <p class="circuit-help">The output must match every required row.</p>
+              </div>
+              <span class="circuit-output-status" data-output-status>Output: offline</span>
+            </div>
+            <div class="circuit-table-scroll">
+              <table class="circuit-truth-table" data-truth-table>
+                <caption class="sr-only">Circuit inputs, expected output, and current output for every combination.</caption>
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="circuit-facts" aria-labelledby="circuit-facts-title">
+          <div class="circuit-facts-heading">
+            <div>
+              <p class="eyebrow">Unlocked rewards</p>
+              <h3 id="circuit-facts-title">Fact cards</h3>
+            </div>
+            <span data-fact-count>0 / 5</span>
+          </div>
+          <div class="circuit-fact-list" data-fact-list aria-live="polite">
+            <p class="circuit-empty-facts">Solve a level to unlock its fact card.</p>
+          </div>
+        </section>
       </section>
 
       <section class="about-layout" aria-label="About me">

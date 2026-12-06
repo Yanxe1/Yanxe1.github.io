@@ -87,7 +87,7 @@
       addReveal(paragraph, index % 2 ? "right" : "bottom", index);
     });
 
-    document.querySelectorAll(".about-card, .line-runner, .project-card").forEach((card, index) => {
+    document.querySelectorAll(".about-card, .circuit-game, .project-card").forEach((card, index) => {
       addReveal(card, "bottom", index);
     });
 

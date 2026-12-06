@@ -7,7 +7,7 @@ Live site: [yanxe1.github.io](https://yanxe1.github.io)
 ## Pages
 
 - **Home** (`index.html`): Home page and introduction.
-- **About** (`about.html`): My background and the Line Runner mini-game.
+- **About** (`about.html`): My background and Circuit Breaker game.
 - **Projects** (`projects.html`): Three course projects.
 
 ## Technologies

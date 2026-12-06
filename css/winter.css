@@ -165,13 +165,13 @@ body > .winter-celebration { position: relative; z-index: 1; }
 
 .navigation a { text-shadow: 0 0 12px #a8d7e918; }
 
-.about-card, .line-runner, .project-card {
+.about-card, .circuit-game, .project-card {
   border-color: #c8e5f044;
   box-shadow: inset 0 0 0 1px #e6f6ff0b, 0 10px 32px #07101718;
 }
 
-.about-card, .line-runner, .project-card { position: relative; }
-.about-card, .line-runner {
+.about-card, .circuit-game, .project-card { position: relative; }
+.about-card, .circuit-game {
   background-image: linear-gradient(145deg, #d9f3ff08, transparent 42%);
 }
 
@@ -184,7 +184,7 @@ body > .winter-celebration { position: relative; z-index: 1; }
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
 }
 
-.about-card::before, .line-runner::before, .project-card::before {
+.about-card::before, .circuit-game::before, .project-card::before {
   position: absolute;
   z-index: 2;
   top: -4px;
