@@ -67,6 +67,433 @@
   display: none;
 }
 
+.cabin-scene[hidden],
+.cabin-hints[hidden],
+.cabin-actions[hidden],
+.cabin-plain-list[hidden] {
+  display: none !important;
+}
+
+.cabin-hud {
+  position: absolute;
+  z-index: 3;
+  top: 1rem;
+  right: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.cabin-progress {
+  width: min(52%, 31rem);
+  height: 0.55rem;
+  overflow: hidden;
+  border: 1px solid rgba(226, 218, 196, 0.42);
+  border-radius: 999px;
+  background: rgba(14, 25, 30, 0.75);
+  box-shadow: 0 2px 12px rgba(4, 10, 13, 0.36);
+}
+
+.cabin-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7dbaaa, #edca84);
+  box-shadow: 0 0 12px rgba(237, 202, 132, 0.48);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms ease-out;
+}
+
+.cabin-facts-counter {
+  margin: 0;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid rgba(226, 218, 196, 0.32);
+  border-radius: 999px;
+  background: rgba(19, 27, 29, 0.82);
+  color: #f3e7cc;
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-shadow: 0 1px 5px #000;
+}
+
+.cabin-info-panel {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(31rem, 55%);
+  max-height: min(65%, 26rem);
+  overflow: auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(231, 197, 144, 0.7);
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(135deg, rgba(91, 56, 38, 0.97), rgba(54, 39, 32, 0.97)),
+    #50372b;
+  box-shadow: 0 16px 38px rgba(4, 9, 12, 0.46), 0 0 25px rgba(236, 173, 100, 0.16);
+  color: #f5ead6;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 420ms ease;
+  scrollbar-color: #b18b5d #3d2c26;
+}
+
+.cabin-info-panel.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  box-shadow: 0 16px 38px rgba(4, 9, 12, 0.46), 0 0 34px rgba(236, 173, 100, 0.25);
+}
+
+.cabin-finish-sign,
+.cabin-wall-sign {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid rgba(226, 190, 133, 0.82);
+  border-radius: 0.35rem;
+  background:
+    repeating-linear-gradient(3deg, rgba(48,31,24,0.12) 0 1px, transparent 1px 9px),
+    linear-gradient(145deg, #865d3e, #4a3026);
+  box-shadow: 0 0 24px rgba(255, 195, 110, 0.42), inset 0 0 0 3px rgba(40, 26, 22, 0.28);
+  font-size: clamp(0.9rem, 2.2vw, 1.5rem);
+  font-weight: 750;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 0 14px rgba(255, 207, 123, 0.92), 0 2px 3px #241712;
+}
+
+.cabin-finish-sign {
+  top: max(0.65rem, calc(82% - 21rem));
+  left: calc(37% - 2.5rem);
+  width: min(16rem, 34%);
+  color: #ffe6aa;
+  animation: cabin-sign-glow 2.2s ease-in-out infinite alternate;
+}
+
+.cabin-wall-sign {
+  top: 31%;
+  left: 24%;
+  width: min(15rem, 35%);
+  color: #f0d7a2;
+  font-size: clamp(0.8rem, 1.9vw, 1.25rem);
+  text-shadow: 0 0 12px rgba(255, 197, 116, 0.5), 0 2px 3px #241712;
+  box-shadow: inset 0 0 0 3px rgba(40, 26, 22, 0.28);
+}
+
+@keyframes cabin-sign-glow {
+  from { box-shadow: 0 0 16px rgba(255, 195, 110, 0.3), inset 0 0 0 3px rgba(40, 26, 22, 0.28); }
+  to { box-shadow: 0 0 30px rgba(255, 195, 110, 0.62), inset 0 0 0 3px rgba(40, 26, 22, 0.28); }
+}
+
+.cabin-info-content > * {
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 360ms ease, transform 440ms ease;
+  transition-delay: calc(var(--line-index, 0) * 70ms);
+}
+
+.cabin-info-panel.is-visible .cabin-info-content > *,
+.cabin-info-panel.is-visible .cabin-activity-list > *,
+.cabin-info-panel.is-visible .cabin-project-copy > *,
+.cabin-info-panel.is-visible .cabin-project-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cabin-panel-heading {
+  margin: 0 0 0.55rem;
+  color: #ffe2a8;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-shadow: 0 0 14px rgba(255, 195, 115, 0.28);
+}
+
+.cabin-copy-line {
+  margin: 0 0 0.6rem;
+  color: #f1e7d6;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.cabin-activity-list {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cabin-project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.cabin-project-list.is-compact {
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+}
+
+.cabin-project-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(231, 197, 144, 0.46);
+  border-radius: 0.65rem;
+  background: rgba(31, 26, 23, 0.38);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms ease, transform 420ms ease;
+  transition-delay: calc(var(--line-index, 0) * 200ms);
+}
+
+.cabin-project-image {
+  display: block;
+  width: 100%;
+  max-height: 9.5rem;
+  object-fit: cover;
+  background: #27343a;
+}
+
+.cabin-project-copy {
+  padding: 0.75rem;
+}
+
+.cabin-project-copy .cabin-panel-heading {
+  font-size: 1rem;
+}
+
+.cabin-text-link {
+  display: inline-block;
+  margin: 0.2rem 0 0.45rem;
+  color: #ffda95;
+  font-weight: 650;
+  text-decoration-color: rgba(255, 218, 149, 0.6);
+  text-underline-offset: 0.2em;
+}
+
+.cabin-text-link:hover,
+.cabin-text-link:focus-visible {
+  color: #fff0c8;
+}
+
+.cabin-fact-objects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0.85rem;
+}
+
+.cabin-fact-object {
+  position: relative;
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid rgba(236, 211, 170, 0.52);
+  border-radius: 0.6rem;
+  background: rgba(28, 29, 28, 0.8);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.cabin-fact-object:hover,
+.cabin-fact-object:focus-visible,
+.cabin-fact-object[aria-pressed="true"] {
+  border-color: #ffda95;
+  box-shadow: 0 0 18px rgba(255, 207, 123, 0.38);
+  transform: translateY(-2px);
+}
+
+.cabin-fact-object::before,
+.cabin-fact-object::after {
+  display: block;
+  content: "";
+}
+
+.fact-object-1::before {
+  width: 1rem;
+  height: 1.2rem;
+  border-radius: 0.15rem 0.15rem 0.35rem 0.35rem;
+  background: #0e1012;
+  box-shadow: inset 3px 1px 3px #ffffff38;
+}
+
+.fact-object-1::after {
+  position: absolute;
+  right: 0.45rem;
+  width: 0.38rem;
+  height: 0.62rem;
+  border: 2px solid #25282a;
+  border-left: 0;
+  border-radius: 0 0.45rem 0.45rem 0;
+}
+
+.fact-object-2::before {
+  width: 1.8rem;
+  height: 0.62rem;
+  border: 4px solid #ded9c8;
+  border-radius: 50%;
+  background: #e47a73;
+}
+
+.fact-object-3::before {
+  width: 1.35rem;
+  height: 0.22rem;
+  border-radius: 99px;
+  background: #d3a16a;
+  box-shadow: 0 0 8px #ffd36f;
+  transform: rotate(-35deg);
+}
+
+.fact-object-3::after {
+  position: absolute;
+  top: 0.38rem;
+  right: 0.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #ffdf86;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.fact-object-4::before {
+  width: 1.1rem;
+  height: 1.2rem;
+  border: 3px solid #34383c;
+  border-bottom-color: transparent;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.fact-object-4::after {
+  position: absolute;
+  top: 1.15rem;
+  width: 1.7rem;
+  height: 0.55rem;
+  border-right: 4px solid #34383c;
+  border-left: 4px solid #34383c;
+}
+
+.fact-object-5::before {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid #282e32;
+  background:
+    linear-gradient(90deg, transparent 31%, #222b30 32% 36%, transparent 37% 64%, #222b30 65% 69%, transparent 70%),
+    linear-gradient(0deg, #d37851 0 32%, #ece6d0 33% 65%, #498361 66%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
+  transform: rotate(-8deg);
+}
+
+.cabin-revealed-facts,
+.cabin-plain-facts {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.cabin-revealed-facts li,
+.cabin-plain-facts li {
+  color: #f4e9d8;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+.cabin-revealed-facts li {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 320ms ease, transform 360ms ease;
+}
+
+.cabin-revealed-facts li.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cabin-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.35rem 0 0.8rem;
+  color: #f6e8cd;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cabin-github-link svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.cabin-replay-button,
+.cabin-skip-button {
+  padding: 0.65rem 0.95rem;
+  border: 1px solid rgba(235, 207, 160, 0.68);
+  border-radius: 0.55rem;
+  background: #74523a;
+  color: #fff0d5;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.cabin-replay-button:hover,
+.cabin-skip-button:hover {
+  background: #896343;
+  transform: translateY(-1px);
+}
+
+.cabin-actions {
+  display: flex;
+  justify-content: center;
+  margin: 0.65rem 0;
+}
+
+.cabin-plain-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgba(231, 197, 144, 0.58);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #5b3e2d, #342923);
+  box-shadow: 0 16px 38px rgba(4, 9, 12, 0.28);
+  color: #f5ead6;
+}
+
+.cabin-plain-list > .cabin-panel-heading {
+  margin-top: 0.7rem;
+}
+
+.cabin-plain-list > .cabin-panel-heading:first-child {
+  margin-top: 0;
+}
+
+.cabin-plain-list .cabin-copy-line {
+  max-width: 75ch;
+}
+
+.cabin-plain-list .cabin-project-list {
+  align-items: start;
+}
+
+.cabin-plain-list .cabin-project-card {
+  opacity: 1;
+  transform: none;
+}
+
+.cabin-plain-list .cabin-project-copy > * {
+  opacity: 1;
+  transform: none;
+}
+
 @media (max-width: 700px) {
   .cabin-experience {
     margin-inline: -0.5rem;
@@ -77,6 +504,67 @@
   .cabin-scene {
     height: clamp(410px, 62svh, 590px);
     min-height: 370px;
+  }
+
+  .cabin-info-panel {
+    right: 0.55rem;
+    bottom: 0.55rem;
+    width: calc(100% - 1.1rem);
+    max-height: 43%;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .cabin-hud {
+    top: 0.65rem;
+    right: 0.65rem;
+    left: 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .cabin-progress {
+    width: 44%;
+  }
+
+  .cabin-facts-counter {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.74rem;
+  }
+
+  .cabin-project-list,
+  .cabin-project-list.is-compact {
+    grid-template-columns: 1fr;
+  }
+
+  .cabin-project-list.is-compact .cabin-project-card {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .cabin-project-list.is-compact .cabin-project-image {
+    width: 5rem;
+    height: 100%;
+    min-height: 7rem;
+  }
+
+  .cabin-project-copy {
+    padding: 0.55rem;
+  }
+
+  .cabin-project-copy .cabin-panel-heading {
+    font-size: 0.88rem;
+  }
+
+  .cabin-project-copy .cabin-copy-line {
+    font-size: 0.78rem;
+  }
+
+  .cabin-fact-object {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .cabin-plain-list .cabin-project-list {
+    grid-template-columns: 1fr;
   }
 
   .cabin-hint-desktop {
@@ -92,6 +580,7 @@
   .cabin-experience *,
   .cabin-experience *::before,
   .cabin-experience *::after {
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

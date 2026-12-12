@@ -231,6 +231,12 @@
         drawPool(context, breath, cameraX, "puff");
         drawPool(context, sparks, cameraX, "spark");
       },
+      drawSparks(context, cameraX) {
+        drawPool(context, sparks, cameraX, "spark");
+      },
+      drawSnowPuffs(context, cameraX) {
+        drawPool(context, snowPuffs, cameraX, "puff");
+      },
       get wind() {
         return wind;
       },

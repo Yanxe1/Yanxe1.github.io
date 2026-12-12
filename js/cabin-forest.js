@@ -312,8 +312,7 @@
       context.fillStyle = gradient;
       context.beginPath();
       context.moveTo(0, groundY);
-      context.bezierCurveTo(width * 0.18, groundY - 7, width * 0.35, groundY + 5, width * 0.53, groundY - 2);
-      context.bezierCurveTo(width * 0.72, groundY - 9, width * 0.82, groundY + 8, width, groundY - 1);
+      context.lineTo(width, groundY);
       context.lineTo(width, height);
       context.lineTo(0, height);
       context.closePath();
@@ -322,8 +321,7 @@
       context.lineWidth = 2;
       context.beginPath();
       context.moveTo(0, groundY);
-      context.bezierCurveTo(width * 0.18, groundY - 7, width * 0.35, groundY + 5, width * 0.53, groundY - 2);
-      context.bezierCurveTo(width * 0.72, groundY - 9, width * 0.82, groundY + 8, width, groundY - 1);
+      context.lineTo(width, groundY);
       context.stroke();
 
       for (let index = 0; index < 8; index += 1) {
@@ -476,7 +474,8 @@
     function drawCabin(context, cameraX, groundY, time, doorProgress) {
       const { cabinX, cabinWidth, cabinHeight, doorLocalX, doorWidth, doorHeight, cabinChimneyOffsetX, cabinChimneyOffsetY } = config.forest;
       const x = cabinX - cameraX;
-      const base = groundY + 2;
+      const base = groundY;
+      const verticalScale = Math.min(1, height * 0.68 / (cabinHeight + 55));
       const wallTop = base - cabinHeight + 112;
       const wallBottom = base - 34;
       const wallLeft = 70;
@@ -484,7 +483,13 @@
       const warm = 0.86 + Math.sin(time * 4.2) * 0.08;
 
       context.save();
-      context.translate(x, 0);
+      context.translate(x, base);
+      context.scale(1, verticalScale);
+      context.translate(0, -base);
+      context.fillStyle = "rgba(8,19,25,0.34)";
+      context.beginPath();
+      context.ellipse(cabinWidth * 0.51, base + 7, cabinWidth * 0.53, 17, 0, 0, Math.PI * 2);
+      context.fill();
       const windowGlow = context.createRadialGradient(cabinWidth * 0.46, wallTop + 120, 10, cabinWidth * 0.46, wallTop + 120, 260);
       windowGlow.addColorStop(0, `rgba(255,177,89,${0.11 * warm})`);
       windowGlow.addColorStop(1, "rgba(255,177,89,0)");
@@ -512,6 +517,47 @@
         context.quadraticCurveTo(wallRight - 72, logY + 23, wallRight - 50, logY + 19);
         context.stroke();
       }
+      context.fillStyle = "#493b35";
+      context.fillRect(wallLeft, wallBottom, wallRight - wallLeft, 34);
+      const doorwayLeft = doorLocalX - 18;
+      const doorwayRight = doorLocalX + doorWidth + 18;
+      let stoneIndex = 0;
+      for (let stoneX = wallLeft; stoneX < wallRight; stoneX += 56) {
+        const stoneWidth = Math.min(54, wallRight - stoneX);
+        if (stoneX + stoneWidth < doorwayLeft || stoneX > doorwayRight) {
+          context.fillStyle = ["#6c7778", "#77817f", "#59676c"][stoneIndex % 3];
+          context.fillRect(stoneX, wallBottom, stoneWidth, 34);
+          context.strokeStyle = "rgba(24,35,39,0.46)";
+          context.lineWidth = 2;
+          context.strokeRect(stoneX, wallBottom, stoneWidth, 34);
+          context.fillStyle = "rgba(221,231,224,0.2)";
+          context.fillRect(stoneX + 5, wallBottom + 5, Math.max(8, stoneWidth * 0.45), 2);
+          stoneIndex += 1;
+        }
+      }
+
+      context.fillStyle = "#533c2e";
+      context.fillRect(doorLocalX - 112, base - 180, doorWidth + 224, 13);
+      context.fillStyle = "#9c754f";
+      context.fillRect(doorLocalX - 116, base - 186, doorWidth + 232, 8);
+      context.fillStyle = "#654832";
+      context.fillRect(doorLocalX - 94, base - 173, 12, 173);
+      context.fillRect(doorLocalX + doorWidth + 82, base - 173, 12, 173);
+      context.fillStyle = "#513a2d";
+      context.fillRect(doorLocalX - 104, base - 16, doorWidth + 208, 12);
+      context.fillStyle = "#a07a54";
+      context.fillRect(doorLocalX - 104, base - 17, doorWidth + 208, 4);
+
+      context.fillStyle = "#e3eef0";
+      context.beginPath();
+      context.ellipse(70, base - 3, 92, 12, 0, Math.PI, Math.PI * 2);
+      context.ellipse(cabinWidth - 60, base - 2, 103, 14, 0, Math.PI, Math.PI * 2);
+      context.fill();
+      context.fillStyle = "rgba(247,251,250,0.62)";
+      context.beginPath();
+      context.ellipse(56, base - 8, 60, 5, 0, Math.PI, Math.PI * 2);
+      context.ellipse(cabinWidth - 74, base - 9, 69, 6, 0, Math.PI, Math.PI * 2);
+      context.fill();
 
       context.fillStyle = "#253842";
       context.beginPath();
@@ -590,7 +636,7 @@
       context.fillRect(wallRight - 270, wallBottom - 40, 125, 10);
 
       const doorX = doorLocalX;
-      const doorY = wallBottom - doorHeight;
+      const doorY = base - doorHeight;
       context.fillStyle = "#2d2826";
       context.fillRect(doorX - 12, doorY - 10, doorWidth + 24, doorHeight + 10);
       context.save();
@@ -649,7 +695,7 @@
       const owlX = config.forest.owlX - cameraX * 0.55;
       drawOwl(context, owlX, height * 0.49, time);
 
-      const lanternPositions = [850, 2240, 3100];
+      const lanternPositions = [450, 870];
       lanternPositions.forEach((worldX, index) => {
         const screenX = worldX - cameraX * 0.85;
         if (screenX > -80 && screenX < width + 80) drawStreetLantern(context, screenX, groundY, time + index, 0.78);
