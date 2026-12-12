@@ -1,21 +1,10 @@
 (() => {
-  const backgroundLines = Object.freeze([
-    "I speak Russian, English, and a little Azerbaijani.",
-    "At school, I was especially interested in English.",
-    "I started learning programming out of curiosity and made a few small projects, including a calculator and a Guess the Number game.",
-  ]);
   const steps = Object.freeze([
     { id: "about", kind: "about", title: "About me", x: 350 },
-    { id: "background-1", kind: "background", title: "Background", textIndex: 0, x: 850 },
-    { id: "background-2", kind: "background", title: "Background", textIndex: 1, x: 1300 },
-    { id: "background-3", kind: "background", title: "Background", textIndex: 2, x: 1750 },
-    { id: "education", kind: "education", title: "Education", x: 2150 },
-    { id: "sports", kind: "sports", title: "Sports", x: 2700 },
-    { id: "hobbies", kind: "hobbies", title: "Hobbies", x: 3150 },
+    { id: "education-sports", kind: "education-sports", title: "Education and Sports", x: 2150 },
     { id: "project-1", kind: "project", title: "Projects", projectIndex: 0, x: 3650 },
     { id: "project-2", kind: "project", title: "Projects", projectIndex: 1, x: 3950 },
     { id: "project-3", kind: "project", title: "Projects", projectIndex: 2, x: 4250 },
-    { id: "projects-link", kind: "projects-link", title: "Projects", x: 4650 },
     { id: "fact-1", kind: "fact", title: "Facts about me", factIndex: 0, x: 5200 },
     { id: "fact-2", kind: "fact", title: "Facts about me", factIndex: 1, x: 5550 },
     { id: "fact-3", kind: "fact", title: "Facts about me", factIndex: 2, x: 5900 },
@@ -64,7 +53,6 @@
     content: Object.freeze({
       introHeading: "Hi there, I'm Eldar, and I study Computer Science.",
       intro: "I'm a first-year student at ADA University, and I'm into digital technologies.",
-      backgroundLines,
       education: "I'm a first-year Computer Science student at ADA University. I chose this major because I like creating something of my own. In the future, I want to work as an AI developer and eventually create my own product. I have an idea of building a messaging app with unique features.",
       background: "I speak Russian, English, and a little Azerbaijani. At school, I was especially interested in English. I started learning programming out of curiosity and made a few small projects, including a calculator and a Guess the Number game.",
       sports: "I've been active since childhood and tried chess, boxing, karate, swimming, football, and basketball. Judo is the one I've spent the most time on, and I've won prizes and medals in competitions.",

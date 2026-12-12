@@ -144,6 +144,14 @@
     panel.setAttribute("aria-label", "Journey information");
     panel.setAttribute("aria-live", "polite");
     panel.setAttribute("aria-hidden", "true");
+    const resizePanel = () => {
+      if (scene.clientHeight > 0) {
+        panel.style.setProperty("--panel-max-height", `${Math.round(scene.clientHeight * 0.55)}px`);
+      }
+    };
+    const panelResizeObserver = new ResizeObserver(resizePanel);
+    panelResizeObserver.observe(scene);
+    resizePanel();
     const panelContent = element("div", "cabin-info-content");
     panel.append(panelContent);
 
@@ -178,6 +186,17 @@
       line.style.setProperty("--line-index", String(parent.querySelectorAll(".cabin-step-line, .cabin-stage-line").length));
       parent.append(line);
       return line;
+    }
+
+    function addParagraphs(parent, paragraphs) {
+      paragraphs.forEach((text, index) => {
+        if (index > 0) {
+          const divider = element("div", "cabin-panel-divider");
+          divider.setAttribute("aria-hidden", "true");
+          parent.append(divider);
+        }
+        addLine(parent, text);
+      });
     }
 
     function addHeading(parent, text, level = 3, className = "cabin-step-line") {
@@ -321,8 +340,15 @@
       video.setAttribute("aria-hidden", "true");
       video.tabIndex = -1;
       copy.append(video);
+      let projectsLink = null;
+      if (projectIndex === config.content.projects.length - 1) {
+        projectsLink = link(config.content.projectsLink, "Projects", "cabin-projects-inline-link");
+        projectsLink.setAttribute("aria-hidden", "true");
+        projectsLink.tabIndex = -1;
+        copy.append(projectsLink);
+      }
       layer.append(figure, copy);
-      return { copy, video };
+      return { copy, video, projectsLink };
     }
 
     function setSign(sign, visible) {
@@ -331,58 +357,45 @@
     }
 
     function buildStep(step, index) {
-      const directions = [
-        ["-1.6rem", "0", "1.6rem", "0"],
-        ["1.6rem", "0", "-1.6rem", "0"],
-        ["0", "-1.2rem", "0", "1.2rem"],
-        ["0", "1.2rem", "0", "-1.2rem"],
-      ];
       const layer = element("div", "cabin-step-layer");
       layer.dataset.stepId = step.id;
       layer.dataset.stepIndex = String(index);
-      layer.style.setProperty("--step-x", directions[index % directions.length][0]);
-      layer.style.setProperty("--step-y", directions[index % directions.length][1]);
-      layer.style.setProperty("--exit-x", directions[index % directions.length][2]);
-      layer.style.setProperty("--exit-y", directions[index % directions.length][3]);
+      layer.style.setProperty("--swing-start", index % 2 ? "1.2deg" : "-1.2deg");
+      layer.style.setProperty("--swing-mid", index % 2 ? "-0.65deg" : "0.65deg");
       layer.setAttribute("aria-hidden", "true");
 
       if (step.kind === "about") {
         addHeading(layer, step.title);
-        addLine(layer, config.content.introHeading);
-        addLine(layer, config.content.intro);
-      } else if (step.kind === "background") {
+        addParagraphs(layer, [
+          config.content.introHeading,
+          config.content.intro,
+          config.content.background,
+          config.content.hobbies,
+        ]);
+      } else if (step.kind === "education-sports") {
         addHeading(layer, step.title);
-        addLine(layer, config.content.backgroundLines[step.textIndex]);
-      } else if (step.kind === "education") {
-        addHeading(layer, step.title);
-        addLine(layer, config.content.education);
-      } else if (step.kind === "sports" || step.kind === "hobbies") {
-        addHeading(layer, step.title);
-        addLine(layer, config.content[step.kind]);
+        addParagraphs(layer, [config.content.education, config.content.sports]);
       } else if (step.kind === "project") {
         layer.classList.add("cabin-project-step");
         return { layer, project: buildProjectStep(layer, step.projectIndex) };
-      } else if (step.kind === "projects-link") {
-        addHeading(layer, step.title);
-        const projectsLink = link(config.content.projectsLink, "Projects", "cabin-text-link cabin-step-line");
-        projectsLink.style.setProperty("--line-index", "1");
-        layer.append(projectsLink);
       } else if (step.kind === "fact") {
+        layer.classList.add("cabin-fact-step");
         addHeading(layer, step.title);
         const display = element("div", `cabin-fact-display fact-display-${step.factIndex + 1}`);
         display.append(makeIllustration(step.factIndex));
-        addLine(display, config.content.facts[step.factIndex]);
+        addLine(display, config.content.facts[step.factIndex], "cabin-step-line cabin-copy-line");
         layer.append(display);
       } else if (step.kind === "finish") {
+        layer.classList.add("cabin-finish-step");
         addHeading(layer, step.title);
-        const githubLink = addGithub(layer);
-        githubLink.classList.add("cabin-step-line");
-        githubLink.style.setProperty("--line-index", "1");
-        const replay = element("button", "cabin-replay-button cabin-step-line", "Walk again");
+        const actions = element("div", "cabin-finish-actions cabin-step-line");
+        actions.style.setProperty("--line-index", "1");
+        addGithub(actions);
+        const replay = element("button", "cabin-replay-button", "Walk again");
         replay.type = "button";
-        replay.style.setProperty("--line-index", "2");
         replay.addEventListener("click", () => handlers.onReplay?.());
-        layer.append(replay);
+        actions.append(replay);
+        layer.append(actions);
       }
       return { layer, project: null };
     }
@@ -392,6 +405,15 @@
       [...dots.children].forEach((dot, dotIndex) => {
         if (dotIndex === index) dot.setAttribute("aria-current", "step");
         else dot.removeAttribute("aria-current");
+      });
+    }
+
+    function leaveLayer(layer) {
+      if (!layer) return;
+      layer.classList.add("is-leaving");
+      layer.setAttribute("aria-hidden", "true");
+      layer.querySelectorAll("a, button").forEach((control) => {
+        control.tabIndex = -1;
       });
     }
 
@@ -428,11 +450,13 @@
 
       const previousLayer = activeLayer;
       activeLayer = null;
+      panel.classList.toggle("is-fact", Boolean(step && step.kind === "fact"));
+      panel.classList.toggle("is-finish", Boolean(step && step.kind === "finish"));
       setSign(wallSign, Boolean(step && step.kind === "about"));
       setSign(finishSign, Boolean(step && step.kind === "finish"));
       if (!step) {
         if (previousLayer) {
-          previousLayer.classList.add("is-leaving");
+          leaveLayer(previousLayer);
           transitionTimeline = motion.timeline([{ at: 440, run: () => previousLayer.remove() }]);
         }
         panel.classList.remove("is-visible");
@@ -443,8 +467,7 @@
 
       const { layer, project } = buildStep(step, index);
       if (previousLayer) {
-        previousLayer.classList.add("is-leaving");
-        previousLayer.setAttribute("aria-hidden", "true");
+        leaveLayer(previousLayer);
       }
       panelContent.append(layer);
       activeLayer = layer;
@@ -466,21 +489,32 @@
         animateCount();
       }
       if (project) {
-        projectTimeline = motion.timeline([
+        const projectEvents = [
           { at: 500, run: () => project.copy.classList.add("is-copy-visible") },
           {
-            at: 900,
+            at: 1150,
             run: () => {
               project.video.classList.remove("is-waiting");
               project.video.setAttribute("aria-hidden", "false");
               project.video.tabIndex = 0;
             },
           },
-        ]);
+        ];
+        if (project.projectsLink) {
+          projectEvents.push({
+            at: 1400,
+            run: () => {
+              project.projectsLink.classList.add("is-link-visible");
+              project.projectsLink.setAttribute("aria-hidden", "false");
+              project.projectsLink.tabIndex = 0;
+            },
+          });
+        }
+        projectTimeline = motion.timeline(projectEvents);
       }
     }
 
-    function addProjectToList(parent, project) {
+    function addProjectToList(parent, project, includeProjectsLink = false) {
       const card = element("article", "cabin-project-card cabin-list-project");
       const image = element("img", "cabin-project-image");
       image.src = project.image;
@@ -492,6 +526,9 @@
       card.prepend(image);
       card.append(heading, description);
       card.append(link(project.video, "Watch video", "cabin-text-link", true));
+      if (includeProjectsLink) {
+        card.append(link(config.content.projectsLink, "Projects", "cabin-text-link"));
+      }
       parent.append(card);
     }
 
@@ -512,32 +549,24 @@
             addPlainHeading(plainList, step.title);
             addPlainLine(plainList, config.content.introHeading);
             addPlainLine(plainList, config.content.intro);
+            addPlainLine(plainList, config.content.background);
+            addPlainLine(plainList, config.content.hobbies);
             break;
-          case "background":
-            if (!headings.has("background")) {
-              addPlainHeading(plainList, step.title, 4);
-              headings.add("background");
-            }
-            addPlainLine(plainList, config.content.backgroundLines[step.textIndex]);
-            break;
-          case "education":
-            addPlainHeading(plainList, step.title, 4);
+          case "education-sports":
+            addPlainHeading(plainList, step.title);
             addPlainLine(plainList, config.content.education);
-            break;
-          case "sports":
-          case "hobbies":
-            addPlainHeading(plainList, step.title, 4);
-            addPlainLine(plainList, config.content[step.kind]);
+            addPlainLine(plainList, config.content.sports);
             break;
           case "project":
             if (!headings.has("projects")) {
               addPlainHeading(plainList, "Projects");
               headings.add("projects");
             }
-            addProjectToList(plainList, config.content.projects[step.projectIndex]);
-            break;
-          case "projects-link":
-            plainList.append(link(config.content.projectsLink, "Projects", "cabin-text-link"));
+            addProjectToList(
+              plainList,
+              config.content.projects[step.projectIndex],
+              step.projectIndex === config.content.projects.length - 1,
+            );
             break;
           case "fact":
             if (!headings.has("facts")) {
@@ -694,6 +723,7 @@
         if (projectTimeline) projectTimeline();
         if (listTimeline) listTimeline();
         if (countAnimation) countAnimation();
+        panelResizeObserver.disconnect();
         clearControls();
         hud.remove();
         dots.remove();
