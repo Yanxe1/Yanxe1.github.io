@@ -15,6 +15,7 @@
     const forest = window.CABIN_FOREST.create(config);
     const interior = window.CABIN_INTERIOR.create(config);
     const mobile = window.matchMedia("(max-width: 700px)").matches || navigator.maxTouchPoints > 0;
+    root.classList.toggle("is-touch-layout", mobile);
     const particles = window.CABIN_PARTICLES.create(config, mobile);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const interiorCanvas = document.createElement("canvas");
@@ -50,7 +51,7 @@
     let finishReached = false;
     const keys = new Set();
     const footprints = [];
-    const foundFactIndices = new Set();
+    const controlDirections = new Map();
     const player = {
       x: config.startX,
       velocity: 0,
@@ -96,24 +97,48 @@
     function handleKeyDown(event) {
       if (!visible || document.hidden || listMode || reducedMotion.matches) return;
       if (!["ArrowRight", "ArrowLeft", "d", "D", "a", "A"].includes(event.key)) return;
-      if (isEditable(event.target) && event.target !== canvas) return;
+      const walkingButton = event.target instanceof Element && event.target.closest("[data-direction]");
+      if (isEditable(event.target) && event.target !== canvas && !walkingButton) return;
       keys.add(event.key.toLowerCase());
       if (event.key.startsWith("Arrow")) keys.add(event.key);
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") ui.setKeyPressed("left", true);
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") ui.setKeyPressed("right", true);
       event.preventDefault();
-      canvas.focus({ preventScroll: true });
+      if (event.target !== walkingButton) canvas.focus({ preventScroll: true });
     }
 
     function handleKeyUp(event) {
       keys.delete(event.key.toLowerCase());
       keys.delete(event.key);
+      if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+        ui.setKeyPressed("left", keys.has("arrowleft") || keys.has("a"));
+      }
+      if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+        ui.setKeyPressed("right", keys.has("arrowright") || keys.has("d"));
+      }
     }
 
     function clearKeys() {
       keys.clear();
+      controlDirections.clear();
+      ui?.setKeyPressed("left", false);
+      ui?.setKeyPressed("right", false);
+      ui?.clearControls();
+    }
+
+    function controlDown(direction, id) {
+      if (!visible || document.hidden || listMode || reducedMotion.matches) return false;
+      controlDirections.set(id, direction);
+      scheduleFrame();
+      return true;
+    }
+
+    function controlUp(id) {
+      controlDirections.delete(id);
     }
 
     function handlePointerDown(event) {
-      if (!visible || listMode || mode === "entry" || finishReached) return;
+      if (!visible || listMode || mode === "entry") return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       dragging = true;
       pointer = {
@@ -141,8 +166,9 @@
     }
 
     function getDirection() {
-      return Number(keys.has("arrowright") || keys.has("d"))
-        - Number(keys.has("arrowleft") || keys.has("a"));
+      const controlled = [...controlDirections.values()];
+      return Number(keys.has("arrowright") || keys.has("d") || controlled.includes("right"))
+        - Number(keys.has("arrowleft") || keys.has("a") || controlled.includes("left"));
     }
 
     function addFootprint() {
@@ -186,36 +212,20 @@
       pointer = null;
     }
 
-    function findStation(x) {
-      let closest = null;
-      let closestDistance = Number.POSITIVE_INFINITY;
-      for (const station of config.interior.stations) {
-        const distance = Math.abs(station.x - x);
-        const radius = station.id === "facts" ? 470 : station.id === "finish" ? 430 : 350;
-        if (distance <= radius && distance < closestDistance) {
-          closest = station;
-          closestDistance = distance;
-        }
+    function findStepIndex(x) {
+      const steps = config.interior.steps;
+      let index = 0;
+      for (let nextIndex = 1; nextIndex < steps.length; nextIndex += 1) {
+        const midpoint = (steps[nextIndex - 1].x + steps[nextIndex].x) / 2;
+        if (x < midpoint) break;
+        index = nextIndex;
       }
-      return closest;
-    }
-
-    function discoverNearbyFacts() {
-      config.interior.factXs.forEach((factX, index) => {
-        if (Math.abs(player.x - factX) > 76 || foundFactIndices.has(index)) return;
-        foundFactIndices.add(index);
-        ui.discoverFact(index);
-      });
+      return index;
     }
 
     function triggerFinish() {
       if (finishReached) return;
       finishReached = true;
-      player.x = config.interior.finishX;
-      player.velocity = 0;
-      keys.clear();
-      dragging = false;
-      pointer = null;
       const groundY = height * 0.82;
       particles.emitSparks(config.interior.treeX, groundY - 250, 78);
       for (let burst = 0; burst < 8; burst += 1) {
@@ -224,6 +234,7 @@
     }
 
     function resetJourney() {
+      clearKeys();
       mode = "forest";
       player.x = config.startX;
       player.velocity = 0;
@@ -234,7 +245,6 @@
       roomCamera.x = 0;
       lastStepX = player.x;
       footprints.length = 0;
-      foundFactIndices.clear();
       finishReached = false;
       smokeTimer = 0;
       fireTimer = 0;
@@ -336,15 +346,15 @@
           roomCamera.x = 0;
           lastStepX = player.x;
         }
-      } else if (mode === "room" && !finishReached) {
-        updateMovement(delta, config.interior.length - 30);
-        discoverNearbyFacts();
+      } else if (mode === "room") {
+        updateMovement(delta, config.interior.finishX);
         fireTimer -= delta;
         if (fireTimer <= 0) {
           particles.emitSparks(config.interior.fireplaceX, height * 0.82 - 104, 7);
           fireTimer = 0.62;
         }
-        if (player.x >= config.interior.finishX) triggerFinish();
+        if (player.x >= config.interior.finishX && !finishReached) triggerFinish();
+        if (player.x < config.interior.finishX - 12) finishReached = false;
       }
 
       if (mode === "forest" || mode === "entry") {
@@ -371,7 +381,12 @@
           ? entryTargetX
           : entryTargetX + player.x;
       const progress = finishReached ? 1 : progressX / totalPathLength;
-      ui.update(progress, mode === "room" ? findStation(player.x) : null);
+      const stepIndex = mode === "room" ? findStepIndex(player.x) : -1;
+      ui.update(
+        progress,
+        mode === "room" ? config.interior.steps[stepIndex] : null,
+        stepIndex,
+      );
     }
 
     function drawInteriorLayer() {
@@ -462,6 +477,8 @@
     ui = window.CABIN_UI.create(root, config, {
       onSkip,
       onReplay: resetJourney,
+      onControlDown: controlDown,
+      onControlUp: controlUp,
     });
 
     function onVisibilityChange() {

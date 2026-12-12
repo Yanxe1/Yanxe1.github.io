@@ -3,16 +3,6 @@
   const colors = ["#ffd16f", "#ff7180", "#69cbe4", "#e7f2dc", "#c08bff"];
 
   function create(config) {
-    const pictures = config.content.projects.map((project) => {
-      const image = new Image();
-      image.decoding = "async";
-      image.addEventListener("error", () => {
-        console.error(`Unable to load cabin project image: ${project.image}`);
-      }, { once: true });
-      image.src = project.image;
-      return image;
-    });
-
     function withAlpha(color, alpha) {
       if (color.includes("ALPHA")) return color.replace("ALPHA", String(alpha));
       const value = Number.parseInt(color.slice(1), 16);
@@ -331,43 +321,6 @@
         context.closePath();
         context.fill();
       }
-    }
-
-    function drawFrame(context, x, groundY, image, index, time, cameraX, width) {
-      const y = groundY * 0.35 + (index % 2) * 12;
-      const frameWidth = 178;
-      const frameHeight = 132;
-      const screenX = x - cameraX;
-      if (screenX < -frameWidth - 30 || screenX > width + frameWidth + 30) return;
-      const reveal = clamp((width + 220 - screenX) / 250, 0, 1);
-      const sway = Math.sin(time * 1.2 + index * 0.8) * 0.045 * (0.65 + reveal * 0.35);
-      context.save();
-      context.globalAlpha = reveal;
-      context.translate(x, y);
-      context.rotate(sway);
-      context.strokeStyle = "#d2b37c";
-      context.lineWidth = 2;
-      context.beginPath();
-      context.moveTo(-frameWidth * 0.35, -groundY * 0.35 - 22);
-      context.lineTo(-frameWidth * 0.35, -frameHeight / 2);
-      context.moveTo(frameWidth * 0.35, -groundY * 0.35 - 22);
-      context.lineTo(frameWidth * 0.35, -frameHeight / 2);
-      context.stroke();
-      context.fillStyle = "#3c2b26";
-      context.fillRect(-frameWidth / 2 - 8, -frameHeight / 2 - 8, frameWidth + 16, frameHeight + 16);
-      context.fillStyle = "#a97c4f";
-      context.fillRect(-frameWidth / 2 - 3, -frameHeight / 2 - 3, frameWidth + 6, frameHeight + 6);
-      context.fillStyle = "#202d33";
-      context.fillRect(-frameWidth / 2 + 3, -frameHeight / 2 + 3, frameWidth - 6, frameHeight - 6);
-      if (image.complete && image.naturalWidth > 0) {
-        context.save();
-        context.beginPath();
-        context.rect(-frameWidth / 2 + 5, -frameHeight / 2 + 5, frameWidth - 10, frameHeight - 10);
-        context.clip();
-        context.drawImage(image, -frameWidth / 2 + 5, -frameHeight / 2 + 5, frameWidth - 10, frameHeight - 10);
-        context.restore();
-      }
-      context.restore();
     }
 
     function drawRug(context, x, groundY) {
@@ -704,9 +657,6 @@
       drawArmchair(context, 2360, groundY);
       drawRug(context, 4100, groundY);
       drawFactShelf(context, config.interior.factXs, groundY, time);
-      config.interior.pictureXs.forEach((pictureX, index) => {
-        drawFrame(context, pictureX, groundY, pictures[index], index, time, cameraX, width);
-      });
       drawCandle(context, 4480, groundY - 60, time, 1);
       drawBookshelf(context, 6060, groundY, time + 1);
       drawFireplace(context, config.interior.fireplaceX, groundY, time);

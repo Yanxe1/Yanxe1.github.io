@@ -16,6 +16,7 @@
     <script src="js/cabin-particles.js" defer></script>
     <script src="js/cabin-forest.js" defer></script>
     <script src="js/cabin-interior.js" defer></script>
+    <script src="js/cabin-motion.js" defer></script>
     <script src="js/cabin-ui.js" defer></script>
     <script src="js/cabin-engine.js" defer></script>
     <script src="js/decorations.js" defer></script>
@@ -50,24 +51,19 @@
       </section>
 
       <section class="cabin-experience" data-cabin-experience aria-labelledby="cabin-experience-title">
-        <div class="cabin-experience-heading">
-          <h2 id="cabin-experience-title">The Cabin in the Woods</h2>
-        </div>
+        <h2 class="sr-only" id="cabin-experience-title">The Cabin in the Woods</h2>
         <div class="cabin-scene">
           <canvas
             class="cabin-canvas"
             data-cabin-canvas
             tabindex="0"
             role="application"
-            aria-label="A snowy forest at night. Use D or the arrow keys to walk, or drag horizontally on a touch screen."
+            aria-label="A snowy forest and cabin journey. Use the walking controls, A and D, or the arrow keys to move."
           >
             A snowy forest at night with a traveler walking toward a cabin.
           </canvas>
         </div>
-        <p class="cabin-hints">
-          <span class="cabin-hint-desktop">Press D or → to walk</span>
-          <span class="cabin-hint-mobile">Drag to walk</span>
-        </p>
+        <div class="cabin-control-bar" data-cabin-controls aria-label="Walking controls"></div>
       </section>
 
       <section class="about-layout" aria-label="About me">
