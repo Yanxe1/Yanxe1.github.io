@@ -1,0 +1,97 @@
+.cabin-experience {
+  margin: clamp(2.5rem, 6vw, 5rem) 0;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(164, 206, 211, 0.18);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(47, 105, 117, 0.13), transparent 58%),
+    rgba(8, 18, 27, 0.72);
+  box-shadow: 0 30px 90px rgba(2, 10, 17, 0.25);
+}
+
+.cabin-experience-heading {
+  margin: 0 auto 1.25rem;
+  max-width: 72rem;
+}
+
+.cabin-experience-heading h2 {
+  margin: 0;
+  color: #e8f0ed;
+  font-size: clamp(1.7rem, 4vw, 2.7rem);
+  letter-spacing: -0.035em;
+}
+
+.cabin-scene {
+  position: relative;
+  height: clamp(430px, 67vh, 690px);
+  min-height: 390px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(188, 219, 220, 0.2);
+  border-radius: 1rem;
+  background: #0a1926;
+  box-shadow: inset 0 0 60px rgba(2, 12, 19, 0.45);
+  touch-action: pan-y;
+}
+
+.cabin-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.cabin-canvas:active {
+  cursor: grabbing;
+}
+
+.cabin-canvas:focus-visible {
+  outline: 2px solid rgba(160, 219, 207, 0.8);
+  outline-offset: -4px;
+}
+
+.cabin-hints {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  color: #b6c8cc;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.cabin-hint-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .cabin-experience {
+    margin-inline: -0.5rem;
+    padding: 0.9rem;
+    border-radius: 1.05rem;
+  }
+
+  .cabin-scene {
+    height: clamp(410px, 62svh, 590px);
+    min-height: 370px;
+  }
+
+  .cabin-hint-desktop {
+    display: none;
+  }
+
+  .cabin-hint-mobile {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabin-experience *,
+  .cabin-experience *::before,
+  .cabin-experience *::after {
+    scroll-behavior: auto !important;
+  }
+}
